@@ -11,7 +11,7 @@ const App = () => {
   });
 
   function onNewTodo(todo: Todo) {
-    setTodos((todos) => [...todos, todo]);
+    setTodos([...todos, todo]);
   }
 
   return (
