@@ -2,12 +2,13 @@ import './App.scss';
 import { useState } from 'react';
 import type { Todo } from './types';
 import NewTodo from './components/NewTodo';
+import TodoView from './components/TodoView';
 
 const App = () => {
   const [todos, setTodos] = useState<Todo[]>([{ text: 'Todo 1' }]);
 
   const todosElements = todos.map((todo) => {
-    return <p>{todo.text}</p>;
+    return <TodoView todo={todo}></TodoView>;
   });
 
   function onNewTodo(todo: Todo) {
