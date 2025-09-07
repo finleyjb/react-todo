@@ -1,10 +1,44 @@
+import { useState } from 'react';
 import type { Todo } from '../types';
 
-export default function TodoView({ todo }: { todo: Todo }) {
+export default function TodoView({
+  todo,
+  onEdit,
+}: {
+  todo: Todo;
+  onEdit: (todo: Todo) => void;
+}) {
+  const [editMode, setEditMode] = useState<boolean>(false);
+
+  function handleClickEdit() {
+    setEditMode(true);
+  }
+
+  function handleSubmitEdit(formData: FormData) {
+    onEdit({ todoId: todo.todoId, text: formData.get('title') as string });
+    setEditMode(false);
+  }
+
+  let contentLine;
+  if (editMode) {
+    contentLine = (
+      <>
+        <form action={handleSubmitEdit}>
+          <fieldset role="group">
+            <input type="text" name="title" placeholder="Todo text"></input>
+            <input type="submit" value="update"></input>
+          </fieldset>
+        </form>
+      </>
+    );
+  } else {
+    contentLine = <p>{todo.text}</p>;
+  }
+
   return (
     <article>
-      <p>{todo.text}</p>
-      <button>Edit</button>
+      {contentLine}
+      <button onClick={handleClickEdit}>Edit</button>
       <button className="contrast">Remove</button>
     </article>
   );

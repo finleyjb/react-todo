@@ -5,10 +5,20 @@ import NewTodo from './components/NewTodo';
 import TodoView from './components/TodoView';
 
 const App = () => {
-  const [todos, setTodos] = useState<Todo[]>([{ text: 'Todo 1' }]);
+  const [todos, setTodos] = useState<Todo[]>([]);
+
+  function handleTodoEdit(todo: Todo) {
+    setTodos(
+      todos.map((t) => {
+        {
+          return t.todoId === todo.todoId ? todo : t;
+        }
+      }),
+    );
+  }
 
   const todosElements = todos.map((todo) => {
-    return <TodoView todo={todo}></TodoView>;
+    return <TodoView todo={todo} onEdit={handleTodoEdit}></TodoView>;
   });
 
   function onNewTodo(todo: Todo) {
