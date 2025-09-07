@@ -17,8 +17,18 @@ const App = () => {
     );
   }
 
+  function handleTodoRemoval(todoId: number) {
+    setTodos(todos.filter((t) => t.todoId !== todoId));
+  }
+
   const todosElements = todos.map((todo) => {
-    return <TodoView todo={todo} onEdit={handleTodoEdit}></TodoView>;
+    return (
+      <TodoView
+        todo={todo}
+        onEdit={handleTodoEdit}
+        onRemove={handleTodoRemoval}
+      ></TodoView>
+    );
   });
 
   function onNewTodo(todo: Todo) {
