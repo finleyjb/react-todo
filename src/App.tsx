@@ -27,6 +27,7 @@ const App = () => {
         todo={todo}
         onEdit={handleTodoEdit}
         onRemove={handleTodoRemoval}
+        key={todo.todoId}
       ></TodoView>
     );
   });
