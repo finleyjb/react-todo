@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Todo } from '../types';
 
 export default function TodoView({
@@ -11,9 +11,19 @@ export default function TodoView({
   onRemove: (todoId: number) => void;
 }) {
   const [editMode, setEditMode] = useState<boolean>(false);
+  const [shouldSetDefault, setShouldSetDefault] = useState<boolean>(false);
+  const inputButton = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (shouldSetDefault && editMode) {
+      inputButton.current!.value = todo.text;
+      setShouldSetDefault(false);
+    }
+  }, [shouldSetDefault, editMode, todo.text]);
 
   function handleClickEdit() {
     setEditMode(true);
+    setShouldSetDefault(true);
   }
 
   function handleSubmitEdit(formData: FormData) {
@@ -27,7 +37,12 @@ export default function TodoView({
       <>
         <form action={handleSubmitEdit}>
           <fieldset role="group">
-            <input type="text" name="title" placeholder="Todo text"></input>
+            <input
+              type="text"
+              name="title"
+              placeholder="Todo text"
+              ref={inputButton}
+            ></input>
             <input type="submit" value="update"></input>
           </fieldset>
         </form>
